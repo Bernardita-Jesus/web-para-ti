@@ -13,7 +13,10 @@
 body {
   font-family: system-ui, -apple-system, sans-serif;
   min-height: 100vh;
-  background: var(--bg);
+  /* tela de algodón crudo (foto real, sin motas), teñida del mismo crema */
+  background-color: var(--bg);
+  background-image: url("recursos/texturas/tela.jpg");
+  background-size: 512px 512px;
   color: var(--text);
 }
 
@@ -54,7 +57,7 @@ body {
 /* letra de máquina de escribir */
 .poema {
   font-family: 'Courier Prime', 'Courier New', Courier, monospace;
-  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-size: clamp(0.8rem, 1.8vw, 0.95rem);
   line-height: 1.7;
   max-width: 34em;
   margin: 0 auto;
@@ -75,7 +78,7 @@ body {
 
   /* tercera foto (tronco): girada levemente a la derecha */
   .dibujo--03 {
-    transform: translateX(24px) rotate(3deg);
+    transform: translate(24px, 5px) rotate(3deg);
   }
 
   /* primera planta real: más arriba (hacia la esquina del primer dibujo) y girada a la derecha */
@@ -85,13 +88,14 @@ body {
 
   /* espino: girado a la izquierda y movido a la derecha */
   .dibujo--05 {
-    transform: translate(520px, -160px) rotate(-72deg) scale(1.15);
+    transform: translate(523px, -175px) rotate(-76deg) scale(1.22);
+    z-index: 2; /* encima del dibujo del tronco, debajo de las fotos */
   }
 
-  /* rama con ciruela: debajo del espino (y por detrás de él) */
+  /* rama con ciruela: al lado derecho de la foto grande de flores */
   .dibujo--06 {
-    transform: translate(170px, 420px);
-    z-index: 0;
+    transform: translate(372px, 750px) rotate(4deg) scale(0.86);
+    z-index: 4; /* encima de la foto de flores */
   }
 }
 
@@ -157,11 +161,11 @@ body {
   }
 
   .hueco-07 .dibujo--planta-07 {
-    width: 269px;
+    width: 300px;
     position: absolute;
-    top: -4px;
-    right: -80px;
-    transform: rotate(-8deg);
+    top: -5px;
+    right: -60px;
+    transform: rotate(-13deg);
     transform-origin: top right;
     z-index: 0; /* queda debajo del papel de los dibujos */
   }
@@ -202,4 +206,358 @@ body {
     width: 520px;
     padding: 0;
   }
+}
+
+/* collage de fotos (al final de la página; luego se acomoda) */
+.collage {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px 16px 96px;
+}
+
+/* cada foto: marco de papel envejecido con borde ondulado, girada y con sombra */
+.foto {
+  --giro: 0deg;
+  width: min(280px, 80%);
+  transform: rotate(var(--giro));
+  filter:
+    drop-shadow(0 3px 4px rgba(74, 63, 40, 0.34))
+    drop-shadow(0 14px 24px rgba(74, 63, 40, 0.32));
+}
+
+.foto__marco {
+  --r: 5px; /* tamaño de las ondas del borde */
+  padding: 14px;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 250, 235, 0.6), transparent 60%),
+    linear-gradient(135deg, #f1e2bd, #e6cf9c);
+  /* borde ondulado: círculos a lo largo de los 4 lados + el centro */
+  -webkit-mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat,
+    radial-gradient(circle at 50% 100%, #000 calc(var(--r) - 0.5px), #0000 var(--r)) top / calc(2 * var(--r)) var(--r) repeat-x,
+    radial-gradient(circle at 50% 0, #000 calc(var(--r) - 0.5px), #0000 var(--r)) bottom / calc(2 * var(--r)) var(--r) repeat-x,
+    radial-gradient(circle at 100% 50%, #000 calc(var(--r) - 0.5px), #0000 var(--r)) left / var(--r) calc(2 * var(--r)) repeat-y,
+    radial-gradient(circle at 0 50%, #000 calc(var(--r) - 0.5px), #0000 var(--r)) right / var(--r) calc(2 * var(--r)) repeat-y;
+          mask:
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat,
+    radial-gradient(circle at 50% 100%, #000 calc(var(--r) - 0.5px), #0000 var(--r)) top / calc(2 * var(--r)) var(--r) repeat-x,
+    radial-gradient(circle at 50% 0, #000 calc(var(--r) - 0.5px), #0000 var(--r)) bottom / calc(2 * var(--r)) var(--r) repeat-x,
+    radial-gradient(circle at 100% 50%, #000 calc(var(--r) - 0.5px), #0000 var(--r)) left / var(--r) calc(2 * var(--r)) repeat-y,
+    radial-gradient(circle at 0 50%, #000 calc(var(--r) - 0.5px), #0000 var(--r)) right / var(--r) calc(2 * var(--r)) repeat-y;
+}
+
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* la foto se desvanece hacia el papel del marco */
+  -webkit-mask:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+          mask:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+          mask-composite: intersect;
+  /* leve tono envejecido para que combine con el papel */
+  filter: sepia(0.12) saturate(0.95);
+}
+
+/* vidrio roto: más pequeña que las demás */
+.foto--vidrio {
+  width: min(205px, 60%);
+}
+
+/* desayuno y flores de cerca: más grandes que las demás */
+.foto--grande {
+  width: min(360px, 92%);
+}
+
+/* ---------- Collage en pantalla grande ----------
+   Agrupado bajo el espino, al lado del poema, con fotos superpuestas
+   en cascada (como la página derecha del libro de referencia). */
+@media (min-width: 900px) {
+  .collage {
+    position: absolute;
+    top: 940px;
+    left: calc(50% - 80px);
+    width: 760px;
+    height: 820px;
+    padding: 0;
+    display: block;
+    z-index: 3; /* encima del espino, debajo del ciruelo */
+  }
+
+  .collage .foto {
+    position: absolute;
+    margin: 0;
+  }
+
+  /* orden de capas: las de más abajo en la lista quedan encima */
+  .collage .foto:nth-child(3) { top: -30px; left: 45px; z-index: 8; } /* desayuno: encima de todas */
+  .collage .foto:nth-child(2) { top: 270px; left: 292px;  z-index: 10; } /* vidrio: encima de la perrita */
+  .collage .foto:nth-child(4) { top: 240px; left: 0;     z-index: 9; } /* perrita: encima de todas */
+  .collage .foto:nth-child(1) { top: 160px; left: 505px; z-index: 3; } /* puerta */
+  .collage .foto:nth-child(5) { top: 40px;  left: 375px;  z-index: 9; } /* flores chica: encima de todas */
+  .collage .foto:nth-child(6) { top: 530px; left: 260px;  z-index: 7; } /* flores grande */
+
+  /* planta 8: baja, debajo del collage */
+  .dibujo--08 {
+    transform: translate(-220px, 40px) rotate(-12deg);
+  }
+}
+
+/* textura de papel sobre la foto y el marco: grano fino + manchas tenues (SVG generado) */
+.foto__marco {
+  position: relative;
+}
+
+.foto__marco::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeColorMatrix values='1.3 0 0 0 0.22 1.3 0 0 0 0.20 1.3 0 0 0 0.14 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeColorMatrix values='0.9 0 0 0 0.45 0.9 0 0 0 0.41 0.9 0 0 0 0.32 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-blend-mode: multiply;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+/* marco de bordes rectos (sin ondas): desayuno y vidrio */
+.foto--recto .foto__marco {
+  -webkit-mask: none;
+          mask: none;
+}
+
+/* desayuno: esquinas dobladas (arriba y abajo a la derecha) */
+.foto--doblada {
+  --pliegue: 55px;
+  position: relative;
+}
+
+.foto--doblada .foto__marco {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--pliegue)) 0,
+    100% var(--pliegue),
+    100% calc(100% - var(--pliegue)),
+    calc(100% - var(--pliegue)) 100%,
+    0 100%
+  );
+}
+
+/* la solapa doblada: el revés del papel, un poco más oscuro */
+.foto--doblada::before,
+.foto--doblada::after {
+  content: "";
+  position: absolute;
+  width: var(--pliegue);
+  height: var(--pliegue);
+  z-index: 1;
+  filter: drop-shadow(-2px 2px 2px rgba(74, 63, 40, 0.3));
+}
+
+.foto--doblada::before {
+  top: 0;
+  right: 0;
+  background: linear-gradient(to top right, #d6bd86 0%, #ecdcb4 50%, transparent 50%);
+}
+
+.foto--doblada::after {
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(to bottom right, #d6bd86 0%, #ecdcb4 50%, transparent 50%);
+  filter: drop-shadow(-2px -2px 2px rgba(74, 63, 40, 0.3));
+}
+
+/* desayuno: al tocarla, la esquina doblada de abajo a la izquierda se dobla
+   hacia adentro sobre la foto y deja ver el mensaje escrito en la página */
+@property --doblez {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 38px;
+}
+
+.foto--enrollable {
+  container-type: inline-size; /* para medir el doblez según el ancho de la foto */
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  filter: none; /* la sombra va solo en el papel, no en el texto */
+}
+
+.foto--enrollable:focus-visible {
+  outline: 2px dashed #6e4130;
+  outline-offset: 6px;
+}
+
+/* el mensaje: escrito sobre la página, como el poema, en la esquina que se descubre */
+.foto__nota {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 0 5% 4%;
+  margin: 0;
+  max-width: none;
+  font-size: 0.85em;
+  text-align: left;
+  /* oculto mientras la foto está cerrada (no se asoma por la esquina) */
+  opacity: 0;
+  /* al cerrar: sigue visible mientras el papel lo tapa, y se oculta recién al final */
+  transition: opacity 0s linear 0.9s;
+}
+
+.foto--enrollable.abierta .foto__nota {
+  opacity: 1;
+  transition: opacity 0s; /* al abrir: ya está ahí, el papel lo va descubriendo */
+}
+
+.foto__papel {
+  --doblez: var(--pliegue); /* cerrada: esquina inferior doblada */
+  position: relative;
+  z-index: 1;
+  filter:
+    drop-shadow(0 3px 4px rgba(74, 63, 40, 0.34))
+    drop-shadow(0 14px 24px rgba(74, 63, 40, 0.32));
+  transition: --doblez 0.9s cubic-bezier(0.55, -0.15, 0.3, 1.2);
+}
+
+.foto--enrollable.abierta .foto__papel {
+  --doblez: 64cqw;
+}
+
+/* la foto pierde la esquina que se dobla */
+.foto--enrollable .foto__marco {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 0,
+    100% 100%,
+    var(--doblez) 100%,
+    0 calc(100% - var(--doblez))
+  );
+}
+
+/* la solapa: el revés del papel, doblado sobre la foto */
+.foto__solapa-sombra {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(3px -3px 4px rgba(74, 63, 40, 0.3));
+}
+
+.foto__solapa {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, #ecdcb4 0%, #e2cc98 45%, #cdb27a 100%);
+  clip-path: polygon(
+    var(--doblez) 100%,
+    0 calc(100% - var(--doblez)),
+    var(--doblez) calc(100% - var(--doblez))
+  );
+}
+
+/* la esquina de abajo la dibuja la solapa; la de arriba queda completa */
+.foto--enrollable::before,
+.foto--enrollable::after {
+  display: none;
+}
+
+
+/* flores chica: un poquito más pequeña */
+.foto--flores-chica {
+  width: min(255px, 74%);
+}
+
+/* intercambio: la rama de roble va arriba a la derecha (lugar de la ruda)
+   y la ruda va bajo el poema (lugar del roble), del mismo alto que tenía el roble */
+@media (min-width: 900px) {
+  .dibujo--08 {
+    width: 270px;
+  }
+}
+
+/* ruda (bajo el poema): más sombra que las otras plantas */
+.dibujo--08 {
+  filter:
+    sepia(0.12) saturate(1.05)
+    drop-shadow(0 3px 3px rgba(74, 63, 40, 0.32))
+    drop-shadow(0 12px 20px rgba(74, 63, 40, 0.34)) !important;
+}
+
+/* plantas: un poquito más de sombra, como apoyadas sobre la página */
+.dibujo--04,
+.dibujo--05,
+.dibujo--06,
+.dibujo--08,
+.dibujo--09,
+.dibujo--planta-07 {
+  filter:
+    sepia(0.12) saturate(1.05) /* muy leve tono amarillito */
+    drop-shadow(0 2px 2px rgba(74, 63, 40, 0.22))
+    drop-shadow(0 8px 14px rgba(74, 63, 40, 0.24));
+}
+
+/* rama de abedul (planta 09): esquina superior izquierda, detrás de los dibujos */
+.dibujo--09 {
+  margin: 0 auto 40px;
+}
+
+@media (min-width: 900px) {
+  .dibujo--09 {
+    position: absolute;
+    top: -218px;
+    left: 120px;
+    width: 290px;
+    margin: 0;
+    transform: rotate(-64deg);
+    z-index: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .dibujo--09 {
+    width: min(240px, 66%);
+    transform: rotate(-6deg);
+  }
+}
+
+/* firma: abajo a la izquierda */
+.firma {
+  position: relative;
+  z-index: 5;
+  padding: 24px 16px 40px;
+}
+
+.firma .poema {
+  margin: 0;
+  text-align: left;
+}
+
+@media (min-width: 900px) {
+  .firma {
+    margin-top: -100px; /* a la altura donde terminan las últimas plantas */
+    padding: 0 16px 60px calc(50% - 620px); /* mismo borde izquierdo que el poema */
+  }
+}
+
+/* texto de arriba: un poco más abajo, sin mover el resto de la página */
+.encabezado .poema {
+  position: relative;
+  top: 18px;
+}
+
+/* espino: más sombra que las otras plantas */
+.dibujo--05 {
+  filter:
+    sepia(0.12) saturate(1.05)
+    drop-shadow(0 3px 3px rgba(74, 63, 40, 0.34))
+    drop-shadow(0 12px 20px rgba(74, 63, 40, 0.36)) !important;
 }
