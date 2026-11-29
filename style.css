@@ -824,3 +824,11 @@ body {
     calc(var(--doblez) - 0.5px) calc(100% - var(--doblez) * 0.25)
   );
 }
+
+/* computador: mensaje del desayuno centrado y con letra más chica */
+@media (min-width: 900px) {
+  .foto__nota {
+    font-size: 0.72em;
+    text-align: center;
+  }
+}
