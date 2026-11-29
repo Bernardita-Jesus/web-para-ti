@@ -112,15 +112,15 @@ body {
   .dibujo--01,
   .dibujo--02,
   .dibujo--03 {
-    width: min(320px, 90%);
+    width: min(250px, 70%);
     z-index: 2;
   }
 
   .dibujo--02 {
-    width: min(520px, 90%);
+    width: min(450px, 78%);
   }
 
-  .dibujo--01 { transform: rotate(-3deg); }
+  .dibujo--01 { transform: translateX(4px) rotate(-3deg); }
   .dibujo--03 { transform: rotate(2deg); }
 
   /* plantas: algo más chicas y con giros suaves */
@@ -560,4 +560,267 @@ body {
     sepia(0.12) saturate(1.05)
     drop-shadow(0 3px 3px rgba(74, 63, 40, 0.34))
     drop-shadow(0 12px 20px rgba(74, 63, 40, 0.36)) !important;
+}
+
+/* ---------- Teléfono: orden de la página ----------
+   1. plantas de las esquinas (abedul y roble), una a cada lado
+   2. texto  3. árbol  4. rama burdeo (tapa un poco el árbol)
+   5. espino  6. zorro  7. el resto */
+@media (max-width: 899px) {
+  body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  /* los dibujos de la galería pasan a ordenarse junto con el resto de la página */
+  .galeria {
+    display: contents;
+  }
+
+  .encabezado,
+  .poema-final,
+  .collage,
+  .firma {
+    width: 100%;
+  }
+
+  .galeria > * {
+    margin: 20px auto;
+  }
+
+  /* plantas de las esquinas, arriba */
+  .dibujo--09 {
+    order: 1;
+    width: min(170px, 44%);
+    margin: -90px auto -30px -20px;
+    transform: rotate(217deg);
+    z-index: 0;
+  }
+
+  .hueco-07 {
+    order: 2;
+    width: min(175px, 45%);
+    margin: -40px -60px -70px auto;
+    transform: translateY(18px) rotate(-13deg);
+    z-index: 0;
+  }
+
+  .encabezado {
+    order: 3;
+    padding-top: 12px;
+    margin-top: -150px;
+    position: relative;
+    z-index: 1; /* el texto queda encima de las plantas de arriba */
+  }
+
+  /* primer texto: más angosto, centrado y siempre en cuatro líneas */
+  .encabezado .poema {
+    max-width: none;
+    white-space: nowrap;
+    font-size: 0.75rem;
+  }
+
+  .dibujo--01 { order: 4; margin-top: 0; }
+
+  /* rama burdeo: sube un poco sobre la parte de abajo del árbol */
+  .dibujo--04 {
+    order: 5;
+    margin-top: -155px;
+    z-index: 3;
+    transform: translateX(58%) rotate(8deg);
+  }
+
+  .dibujo--05 { order: 7; margin-top: -60px; margin-bottom: -60px; transform: translate(15px, -55px) rotate(112deg); z-index: 3; } /* espino: encima del zorro */
+  .dibujo--02 { order: 6; margin-top: -80px; transform: none; } /* zorro: sube justo bajo el árbol, al lado de la rama burdeo */
+  .dibujo--03 { order: 8; margin-top: -60px; }
+  .dibujo--06 { order: 9; }
+  .dibujo--08 { order: 12; } /* ruda: abajo de las fotos */
+  .poema-final { order: 10; }
+  .collage { order: 11; }
+  .firma { order: 13; }
+
+  /* todas las plantas un poco más pequeñas */
+  .dibujo--04,
+  .dibujo--05,
+  .dibujo--06,
+  .dibujo--08 {
+    width: min(230px, 64%);
+  }
+}
+
+/* saltos de línea que solo se usan en el teléfono */
+@media (min-width: 900px) {
+  .solo-telefono {
+    display: none;
+  }
+}
+
+/* teléfono: rama burdeo un poco más chica que las otras plantas */
+@media (max-width: 899px) {
+  .dibujo--04 {
+    width: min(190px, 52%);
+  }
+}
+
+/* teléfono: rama con ciruela un poco más chica y girada a la izquierda */
+@media (max-width: 899px) {
+  .dibujo--06 {
+    width: min(220px, 60%);
+    transform: translate(-115px, -80px) rotate(-27deg);
+    margin-top: -130px;
+    z-index: 3; /* encima del dibujo del tronco */
+  }
+}
+
+/* teléfono: segundo poema al lado de la rama con ciruela */
+@media (max-width: 899px) {
+  .poema-final {
+    margin-top: -165px;
+    padding: 0 8px 60px 84px;
+    z-index: 4; /* encima de la rama con ciruela */
+  }
+
+  .poema-final .poema {
+    font-size: 0.64rem;
+    white-space: nowrap;
+  }
+}
+
+/* teléfono: ruda un poco más chica, pegada a la derecha y girada a la derecha */
+@media (max-width: 899px) {
+  .dibujo--08 {
+    width: min(190px, 52%);
+    margin-left: auto;
+    margin-right: -10px;
+    margin-top: -110px;
+    transform: rotate(14deg);
+  }
+}
+
+/* teléfono: fotos del collage más arriba y más chicas */
+@media (max-width: 899px) {
+  .collage {
+    padding-top: 0;
+    padding-bottom: 32px;
+    margin-top: -30px;
+    gap: 24px;
+  }
+
+  .foto { width: min(195px, 55%); }
+  .foto--grande { width: min(250px, 66%); }
+  .foto--vidrio { width: min(145px, 42%); }
+  .foto--flores-chica { width: min(175px, 50%); }
+}
+
+/* teléfono: la puerta a la izquierda y, a su derecha más abajo, la foto chica de flores */
+@media (max-width: 899px) {
+  .collage {
+    align-items: flex-start;
+  }
+
+  .collage .foto { order: 3; }
+
+  .collage .foto:nth-child(1) {
+    order: 1;
+    margin-right: -50px;
+    transform: rotate(4deg); /* puerta: menos ladeada */
+  }
+
+  .collage .foto:nth-child(5) {
+    order: 2;
+    margin-top: 70px;
+    transform: rotate(-5deg); /* flores chica: girada a la izquierda */
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* teléfono: vidrio más arriba y pegado a la derecha */
+@media (max-width: 899px) {
+  .collage .foto:nth-child(2) {
+    margin: 0 -4px -70px auto;
+    transform: translateY(-70px) rotate(3.5deg);
+  }
+}
+
+/* teléfono: desayuno más arriba y a la izquierda */
+@media (max-width: 899px) {
+  .collage .foto:nth-child(3) {
+    margin: -110px auto 0 -6px;
+  }
+}
+
+/* teléfono: mensaje del desayuno más chico y sin salirse de la pantalla */
+@media (max-width: 899px) {
+  .foto__nota {
+    font-size: 0.6em;
+    padding: 0 0 2% 26px;
+  }
+}
+
+/* teléfono: perrita más arriba y a la derecha */
+@media (max-width: 899px) {
+  .collage .foto:nth-child(4) {
+    margin: -60px -4px 0 auto;
+  }
+
+  /* el desayuno queda encima de la perrita */
+  .collage .foto:nth-child(3) {
+    position: relative;
+    z-index: 3;
+  }
+}
+
+/* teléfono: esquina doblada del desayuno más pequeña */
+@media (max-width: 899px) {
+  .foto--doblada {
+    --pliegue: 36px;
+  }
+}
+
+/* teléfono: flores grande más arriba y girada a la derecha */
+@media (max-width: 899px) {
+  .collage .foto:nth-child(6) {
+    margin: -80px auto 0 20px;
+    transform: rotate(4deg);
+    position: relative;
+    z-index: 1; /* queda debajo de la perrita */
+  }
+
+  .collage .foto:nth-child(4) {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* teléfono: firma con letra un poco más chica */
+@media (max-width: 899px) {
+  .firma .poema {
+    font-size: 0.7rem;
+  }
+
+  .firma {
+    margin-top: -95px;
+    padding-left: 40px;
+  }
+}
+
+/* teléfono y computador: la esquina doblada del desayuno se ve un poco arrugada
+   (bordes levemente irregulares y pliegues de luz y sombra) */
+.foto__solapa {
+  background:
+    linear-gradient(118deg, transparent 38%, rgba(255, 248, 228, 0.35) 41%, transparent 44%),
+    linear-gradient(152deg, transparent 55%, rgba(120, 92, 50, 0.12) 58%, transparent 62%),
+    radial-gradient(ellipse at 30% 75%, rgba(120, 92, 50, 0.1), transparent 55%),
+    linear-gradient(to top right, #ecdcb4 0%, #e2cc98 45%, #cdb27a 100%);
+  clip-path: polygon(
+    var(--doblez) 100%,
+    0 calc(100% - var(--doblez)),
+    calc(var(--doblez) * 0.4) calc(100% - var(--doblez) - 0.7px),
+    calc(var(--doblez) * 0.75) calc(100% - var(--doblez) + 0.5px),
+    var(--doblez) calc(100% - var(--doblez)),
+    calc(var(--doblez) + 0.7px) calc(100% - var(--doblez) * 0.6),
+    calc(var(--doblez) - 0.5px) calc(100% - var(--doblez) * 0.25)
+  );
 }
