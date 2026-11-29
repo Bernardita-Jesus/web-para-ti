@@ -1,0 +1,205 @@
+:root {
+  /* mismo fondo que web-poemas */
+  --bg: #fdf6dc;
+  --text: #4a3f28;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  padding: 32px 16px 48px;
+}
+
+.dibujo {
+  position: relative;
+  z-index: 1; /* encima de la ruda */
+  display: block;
+  height: auto;
+  width: min(320px, 100%);
+  /* sombra suave que sigue el borde rasgado del papel */
+  filter: drop-shadow(0 6px 14px rgba(74, 63, 40, 0.18));
+}
+
+.dibujo--horizontal {
+  width: min(520px, 100%);
+}
+
+/* misma altura que la planta 04: es más angosta, así que va un poco menos ancha
+   (proporción 04 = 560×1008, 07 = 406×868 → factor 0.842) */
+.dibujo--planta-07 {
+  width: min(269px, 84.2%);
+}
+
+.encabezado {
+  padding: 52px 16px 0;
+  text-align: center;
+}
+
+/* letra de máquina de escribir */
+.poema {
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  line-height: 1.7;
+  max-width: 34em;
+  margin: 0 auto;
+  color: #6e4130; /* café con un toque terracota */
+}
+
+/* ---------- Composición en pantalla grande ---------- */
+@media (min-width: 900px) {
+  /* primera foto: un poco más arriba y girada levemente a la izquierda */
+  .dibujo--01 {
+    transform: translate(-55px, -48px) rotate(-6deg);
+  }
+
+  /* zorro: un poco a la derecha */
+  .dibujo--02 {
+    transform: translateX(36px);
+  }
+
+  /* tercera foto (tronco): girada levemente a la derecha */
+  .dibujo--03 {
+    transform: translateX(24px) rotate(3deg);
+  }
+
+  /* primera planta real: más arriba (hacia la esquina del primer dibujo) y girada a la derecha */
+  .dibujo--04 {
+    transform: translate(140px, -315px) rotate(55deg);
+  }
+
+  /* espino: girado a la izquierda y movido a la derecha */
+  .dibujo--05 {
+    transform: translate(520px, -160px) rotate(-72deg) scale(1.15);
+  }
+
+  /* rama con ciruela: debajo del espino (y por detrás de él) */
+  .dibujo--06 {
+    transform: translate(170px, 420px);
+    z-index: 0;
+  }
+}
+
+/* ---------- Versión teléfono ----------
+   Una foto debajo de otra, sin desplazamientos: nada tapa el texto
+   y el papel de los dibujos se ve completo (queda encima de las plantas). */
+@media (max-width: 899px) {
+  .galeria {
+    gap: 40px;
+    padding-top: 40px;
+  }
+
+  /* papel: un poco más angosto que la pantalla para que el giro no lo corte */
+  .dibujo--01,
+  .dibujo--02,
+  .dibujo--03 {
+    width: min(320px, 90%);
+    z-index: 2;
+  }
+
+  .dibujo--02 {
+    width: min(520px, 90%);
+  }
+
+  .dibujo--01 { transform: rotate(-3deg); }
+  .dibujo--03 { transform: rotate(2deg); }
+
+  /* plantas: algo más chicas y con giros suaves */
+  .dibujo--04,
+  .dibujo--05,
+  .dibujo--06,
+  .dibujo--08 {
+    width: min(280px, 78%);
+  }
+
+  .dibujo--04 { transform: rotate(6deg); }
+  .dibujo--05 { transform: rotate(-6deg); }
+  .dibujo--06 { transform: rotate(4deg); }
+
+  .hueco-07 {
+    width: min(236px, 66%);
+  }
+}
+
+/* ruda (planta 07): en la esquina superior derecha de la página (pantallas grandes) */
+body {
+  position: relative;
+  overflow-x: clip; /* lo que sale por los bordes no genera barra horizontal */
+}
+
+/* el hueco guarda el lugar de la ruda en la galería, para que las demás no se muevan */
+.hueco-07 {
+  width: min(269px, 84.2%);
+}
+
+.hueco-07 .dibujo--planta-07 {
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hueco-07 {
+    aspect-ratio: 406 / 868;
+  }
+
+  .hueco-07 .dibujo--planta-07 {
+    width: 269px;
+    position: absolute;
+    top: -4px;
+    right: -80px;
+    transform: rotate(-8deg);
+    transform-origin: top right;
+    z-index: 0; /* queda debajo del papel de los dibujos */
+  }
+}
+
+/* papel de los dibujos (01–03): sombra un poco más marcada */
+.dibujo--01,
+.dibujo--02,
+.dibujo--03 {
+  filter:
+    drop-shadow(0 2px 3px rgba(74, 63, 40, 0.22))
+    drop-shadow(0 10px 18px rgba(74, 63, 40, 0.20));
+}
+
+/* segundo poema, debajo de las plantas */
+.poema-final {
+  position: relative;
+  z-index: 3; /* ninguna foto lo tapa */
+  padding: 24px 16px 96px;
+  text-align: left;
+}
+
+.poema__titulo {
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+.poema__cierre {
+  margin-top: 1.6em;
+}
+
+/* pantalla grande: el segundo poema va justo debajo de la rama burdeo (planta 04) */
+@media (min-width: 900px) {
+  .poema-final {
+    position: absolute;
+    top: 1000px;
+    left: calc(50% - 620px);
+    width: 520px;
+    padding: 0;
+  }
+}
