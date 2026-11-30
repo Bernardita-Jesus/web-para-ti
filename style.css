@@ -830,5 +830,13 @@ body {
   .foto__nota {
     font-size: 0.72em;
     text-align: center;
+    padding-left: 7%;
+  }
+}
+
+/* saltos de línea que solo se usan en el computador (texto de arriba en tres líneas) */
+@media (max-width: 899px) {
+  .solo-web {
+    display: none;
   }
 }
